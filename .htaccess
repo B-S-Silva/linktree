@@ -1,0 +1,13 @@
+# Habilitar o motor de reescrita
+RewriteEngine On
+
+# Se o arquivo solicitado não existir, redirecionar para index.php
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule ^(.*)$ index.php [QSA,L]
+
+# Permitir acesso direto a arquivos estáticos
+<FilesMatch "\.(css|js|svg|jpg|jpeg|png|gif)$">
+    Order Allow,Deny
+    Allow from all
+</FilesMatch>
